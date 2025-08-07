@@ -1,0 +1,67 @@
+/* Fleet Section */
+#fleet {
+  background: #ffffff;
+  padding: 4rem 1rem;
+}
+
+.fleet-slider {
+  width: 100%;
+  padding: 2rem 0;
+}
+
+/* Add horizontal gap between slides */
+.fleet-slider .slick-slide {
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+/* Prevent total width overflow due to slide padding */
+.fleet-slider .slick-list {
+  margin: 0 -10px;
+}
+
+.fleet-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  height: 100%;
+}
+
+.fleet-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.fleet-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.fleet-card:hover img {
+  transform: scale(1.05);
+}
+
+.fleet-card h4 {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #000000, #333333);
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+  position: relative;
+}
+
+.fleet-card h4::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #FFD700, #FFA500);
+}

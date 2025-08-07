@@ -1,0 +1,122 @@
+.hero {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), 
+              url('../assets/rollsroyce.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Creates parallax effect on desktop */
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Alternative background images you can use */
+/*
+.hero {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), 
+              url('/images/dubai-luxury-car.jpg');
+  // or
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), 
+              url('/images/mercedes-s-class-hero.jpg');
+  // or
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), 
+              url('/images/dubai-skyline-car.jpg');
+}
+*/
+
+/* Fallback for mobile devices (removes fixed attachment) */
+@media (max-width: 768px) {
+  .hero {
+    background-attachment: scroll; /* Better performance on mobile */
+  }
+}
+
+/* Enhanced overlay for better text readability */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Ensure content is above the overlay */
+.hero > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Additional styling for better image integration */
+.hero h1 {
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8); /* Stronger shadow for better readability */
+  animation: fadeInUp 1s ease-out;
+}
+
+.hero p {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  margin-bottom: 3rem;
+  opacity: 0.95;
+  max-width: 600px;
+  animation: fadeInUp 1s ease-out 0.2s both;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+}
+/* Premium Button Styling */
+.btn-gold {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: #000000;
+  padding: 1rem 2.5rem;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 1s ease-out 0.4s both;
+}
+
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+}
+
+.btn-gold:hover::before {
+  left: 100%;
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+/* Sections */
+section {
+  padding: 6rem 2rem;
+  /* max-width: 1200px; */
+  margin: 0 auto;
+}
