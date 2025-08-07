@@ -1,6 +1,6 @@
 .hero {
   background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), 
-              url('../assets/rollsroyce.jpg');
+              url('https://res.cloudinary.com/dnh7x7r5j/image/upload/v1754579864/rollsroyce_b9xf9r.jpg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed; /* Creates parallax effect on desktop */

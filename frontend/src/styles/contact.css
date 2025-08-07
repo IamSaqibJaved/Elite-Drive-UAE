@@ -1,53 +1,97 @@
-
-/* Contact Form */
+/* Contact Section */
 #contact {
   background: #ffffff;
+  padding: 5rem 1rem;
+  text-align: center;
 }
 
+#contact h2 {
+  font-size: 2.2rem;
+  color: #000;
+  margin-bottom: 1.5rem;
+}
+
+#contact p {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+/* Form Container */
 form {
-  max-width: 600px;
+  max-width: 650px;
   margin: 0 auto;
-  padding: 3rem;
+  padding: 3rem 2rem;
   background: #fafafa;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
 }
 
+/* Inputs & Textareas */
 form input,
-form textarea {
+form textarea,
+form select {
   width: 100%;
-  margin-bottom: 1.5rem;
-  padding: 1rem 1.5rem;
+  padding: 1rem 1.3rem;
+  font-size: 1rem;
   border: 2px solid #e0e0e0;
   border-radius: 12px;
-  font-size: 1rem;
+  background-color: #fff;
   transition: all 0.3s ease;
-  background: #ffffff;
-  resize: vertical;
-}
-
-form textarea {
-  min-height: 120px;
   font-family: inherit;
 }
 
+form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
 form input:focus,
-form textarea:focus {
-  outline: none;
+form textarea:focus,
+form select:focus {
   border-color: #FFD700;
-  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+  box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.2);
   transform: translateY(-1px);
+  outline: none;
 }
 
-form button {
+/* Dropdown (Service Type) */
+form select {
+  /* appearance: none; */
+  background: #fff url('data:image/svg+xml;utf8,<svg fill="%23FFD700" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>') no-repeat right 1.2rem center/1rem auto;
+}
+
+/* Submit Button */
+form button.btn-gold {
+  background: linear-gradient(to right, #FFD700, #ffcc00);
+  color: #000;
+  border: none;
+  padding: 0.9rem 2.2rem;
+  font-size: 1rem;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
   align-self: flex-start;
-  margin-top: 1rem;
 }
 
+form button.btn-gold:hover {
+  background: linear-gradient(to right, #ffcc00, #FFD700);
+  transform: scale(1.03);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+}
+
+/* Status Message */
 form p {
   margin-top: 1rem;
-  padding: 0.8rem;
+  padding: 0.9rem 1rem;
   border-radius: 8px;
-  text-align: center;
+  font-size: 1rem;
+  background-color: #fdf3d6;
+  color: #333;
   font-weight: 500;
+  border-left: 4px solid #FFD700;
 }

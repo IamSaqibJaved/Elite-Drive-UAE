@@ -1,37 +1,46 @@
 import { useState, useEffect } from 'react'
+// import Logo from 'https://res.cloudinary.com/dnh7x7r5j/image/upload/v1754579837/logo_ulkryx.png'
+// import Logo from '../assets/logo.png'
+import { Link } from 'react-router-dom';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
-  // Handle scroll effect
   useEffect(() => {
     const handleScroll = () => {
-      const offset = window.scrollY
-      setScrolled(offset > 50)
+      setScrolled(window.scrollY > 50)
     }
-
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Close menu when clicking on a link
-  const handleLinkClick = () => {
-    setIsOpen(false)
-  }
-
-  // Close menu when clicking outside
-  const handleOverlayClick = () => {
-    setIsOpen(false)
-  }
+  const handleLinkClick = () => setIsOpen(false)
+  const handleOverlayClick = () => setIsOpen(false)
 
   return (
     <>
       <nav className={scrolled ? 'scrolled' : ''}>
         <div className="nav-container">
-          {/* Logo */}
+
+          {/* Logo with Image */}
           <div className="nav-logo">
-            <span>Elite Drive UAE</span>
+            <Link to="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+    <img 
+      src="https://res.cloudinary.com/dnh7x7r5j/image/upload/v1754579837/logo_ulkryx.png"
+      alt="Elite Drive UAE Logo"
+      style={{ height: '45px', objectFit: 'contain' }}
+      loading='lazy'
+    />
+    <p style={{ 
+      marginLeft: '0.75rem',
+      whiteSpace: 'nowrap',
+      color: '#FFD700', // Optional: ensure visibility
+      fontWeight: '600' // Optional: make it more professional
+    }}>
+      Elite Drive UAE
+    </p>
+  </Link>
           </div>
 
           {/* Desktop Menu */}
@@ -40,9 +49,10 @@ const Navbar = () => {
             <li><a href="#fleet" onClick={handleLinkClick}>Fleet</a></li>
             <li><a href="#calculator" onClick={handleLinkClick}>Calculator</a></li>
             <li><a href="#contact" onClick={handleLinkClick}>Contact</a></li>
+            <li><a href="/login" onClick={handleLinkClick}>Login</a></li>
           </ul>
 
-          {/* Hamburger Button */}
+          {/* Hamburger */}
           <button 
             className={`hamburger ${isOpen ? 'active' : ''}`}
             onClick={() => setIsOpen(!isOpen)}
@@ -61,17 +71,13 @@ const Navbar = () => {
             <li><a href="#fleet" onClick={handleLinkClick}>Fleet</a></li>
             <li><a href="#calculator" onClick={handleLinkClick}>Calculator</a></li>
             <li><a href="#contact" onClick={handleLinkClick}>Contact</a></li>
+            <li><a href="/login" onClick={handleLinkClick}>Login</a></li>
           </ul>
         </div>
       </nav>
 
-      {/* Overlay for mobile menu */}
-      {isOpen && (
-        <div 
-          className="mobile-menu-overlay" 
-          onClick={handleOverlayClick}
-        ></div>
-      )}
+      {/* Overlay for mobile */}
+      {isOpen && <div className="mobile-menu-overlay" onClick={handleOverlayClick}></div>}
     </>
   )
 }

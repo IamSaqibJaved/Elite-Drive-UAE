@@ -4,8 +4,9 @@ const {
   submitContactForm,
   getAllContacts,
 } = require('../controllers/contactcontroller');
+const authenticateAdmin = require('../middleware/auth');
 
 router.post('/', submitContactForm);
-router.get('/', getAllContacts);
+router.get('/fetchdata', authenticateAdmin, getAllContacts);
 
 module.exports = router;
