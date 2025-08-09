@@ -21,14 +21,7 @@ const Login = () => {
     }
   }, [errorMessage, successMessage]);
 
-  // Redirect if already logged in
-  useEffect(() => {
-    const token = localStorage.getItem("authToken");
-    const role = localStorage.getItem("role");
-    if (token && role === "admin") {
-      navigate("/dashboard");
-    }
-  }, [navigate]);
+  
 
   const validateForm = () => {
     if (!email.trim()) {
